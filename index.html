@@ -90,7 +90,7 @@ nav a:hover{color:var(--ink)}nav a:hover:after{transform:scaleX(1)}
 .ticks span{display:flex;align-items:center;gap:7px}
 .ticks .i{width:17px;height:17px;color:var(--green);stroke-width:2.6}
 .vis{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;justify-self:center}
-#drop{position:absolute;inset:0;width:100%;height:100%}
+#drop{position:absolute;left:-10%;top:-14%;width:120%;height:124%;pointer-events:none}
 .vis .fb{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a3,#f5a00a 45%,#c2410c 85%);filter:blur(1px);opacity:0;transition:opacity .4s}
 .vis.nogl .fb{opacity:1}
 .chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;box-shadow:0 18px 40px rgba(15,18,34,.12);font-weight:600;color:var(--ink);font-size:15px;line-height:1.2}
@@ -566,7 +566,7 @@ try{
   const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   r.setPixelRatio(Math.min(devicePixelRatio,2.5));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.9;
   const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.02).texture;
-  const cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=7.2;
+  const cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=8.2;
   const {mergeVertices}=await import("./vendor/three/addons/utils/BufferGeometryUtils.js");
   const ico=new THREE.IcosahedronGeometry(1.75,48);ico.deleteAttribute("normal");ico.deleteAttribute("uv");
   const geo=mergeVertices(ico),base=geo.attributes.position.array.slice();
