@@ -188,8 +188,10 @@ section.s{padding:96px 0}
 .mrow b{font-family:"Inter Tight";font-weight:800;color:var(--ink);white-space:nowrap}
 
 /* galeri */
-.gal{margin-top:50px;padding:10px 0 50px!important}
-.gal .swiper-slide{width:380px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(15,18,34,.3)}
+.gal{margin-top:46px;padding:16px 0 56px!important;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.gal .swiper-wrapper{transition-timing-function:cubic-bezier(.45,0,.2,1)!important}
+.gal .swiper-slide{width:400px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 12px 26px -14px rgba(15,18,34,.28);transition:transform .6s,opacity .6s;transform:scale(.92);opacity:.75}
+.gal .swiper-slide-active{transform:scale(1);opacity:1}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .gal figcaption{padding:14px 18px;font-weight:600;color:var(--ink);text-align:left;font-size:15px}
 .gal .swiper-pagination-bullet-active{background:var(--red)}
@@ -392,6 +394,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="s center" style="padding-top:0;overflow:hidden"><div class="wrap">
   <span class="eyebrow up">Inside the shop</span>
   <h2 class="up">Come see us.</h2>
+</div>
   <div class="swiper gal up">
     <div class="swiper-wrapper">
       <figure class="swiper-slide"><img src="img/storefront.jpg" alt="Kwik Kar of Houston storefront"><figcaption>Our shop on Washington Ave</figcaption></figure>
@@ -402,7 +405,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="swiper-pagination"></div>
   </div>
-</div></section>
+</section>
 
 <section class="s why center" id="why"><div class="wrap">
   <span class="eyebrow up">Why Kwik Kar</span>
@@ -505,7 +508,7 @@ document.getElementById("brands").innerHTML=Array(2).fill(["Pennzoil","Mobil 1",
 <script>
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  new Swiper(".gal",{slidesPerView:"auto",centeredSlides:true,loop:true,spaceBetween:22,grabCursor:true,speed:700,autoplay:RM?false:{delay:2600,disableOnInteraction:false},pagination:{el:".gal .swiper-pagination",clickable:true}});
+  new Swiper(".gal",{slidesPerView:"auto",centeredSlides:true,loop:true,loopAdditionalSlides:3,spaceBetween:18,grabCursor:true,speed:900,autoplay:RM?false:{delay:3200,disableOnInteraction:false,pauseOnMouseEnter:true},pagination:{el:".gal .swiper-pagination",clickable:true}});
   if(!window.gsap||RM){document.documentElement.classList.remove("js");return}
   gsap.registerPlugin(ScrollTrigger,SplitText);
   const lenis=new Lenis({lerp:.1});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
@@ -561,10 +564,12 @@ try{
   const THREE=await import("three");
   const {RoomEnvironment}=await import("./vendor/three/addons/environments/RoomEnvironment.js");
   const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.9;
+  r.setPixelRatio(Math.min(devicePixelRatio,2.5));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.9;
   const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.02).texture;
   const cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=7.2;
-  const geo=new THREE.IcosahedronGeometry(1.75,40),base=geo.attributes.position.array.slice();
+  const {mergeVertices}=await import("./vendor/three/addons/utils/BufferGeometryUtils.js");
+  const ico=new THREE.IcosahedronGeometry(1.75,48);ico.deleteAttribute("normal");ico.deleteAttribute("uv");
+  const geo=mergeVertices(ico),base=geo.attributes.position.array.slice();
   const mat=new THREE.MeshPhysicalMaterial({color:0xc76a05,metalness:.25,roughness:.08,clearcoat:1,clearcoatRoughness:.03,sheen:.5,sheenColor:new THREE.Color(0xff7a1a)});
   const m=new THREE.Mesh(geo,mat);sc.add(m);
   const l1=new THREE.PointLight(0xff7a1a,40);l1.position.set(-3,2,3);const l2=new THREE.PointLight(0xffffff,25);l2.position.set(3,3,4);sc.add(l1,l2);
@@ -572,7 +577,7 @@ try{
   addEventListener("pointermove",e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
   new IntersectionObserver(es=>vis_on=es[0].isIntersecting).observe(cv);
   const v=new THREE.Vector3();
-  function rs(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener("resize",rs);rs();
+  function rs(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(rs).observe(cv);rs();
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   r.setAnimationLoop(t=>{if(!vis_on)return;const s=reduce?0:t/1000;
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;
